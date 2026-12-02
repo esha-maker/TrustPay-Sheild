@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>TruePay Shield</title>
+<style>
+body{background:#0a1128;color:white;text-align:center;font-family:Arial;padding:20px}
+.box{background:white;color:black;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input{width:90%;padding:12px;border-radius:8px;border:1px solid #ccc}
+button{background:#ff2d55;color:white;padding:12px 20px;border:none;border-radius:8px;margin-top:10px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>TruePay Shield</h1>
+<p>Check before you click.</p>
+<div class="box">
+<input id="link" placeholder="Paste link here...">
+<br><button onclick="check()">Check Link</button>
+<h2 id="result"></h2>
+<p id="reasons"></p>
+</div>
+<script>
+function check(){
+let l=document.getElementById("link").value;
+let s=0; let r="";
+if(l.includes("http://")){s+=30; r+="• http hai, https nahi<br>"}
+if(l.includes("login")||l.includes("verify")||l.includes("free")){s+=25; r+="• login/verify/free lafz hai<br>"}
+if(l.includes("paypa1")||l.includes("goggle")){s+=30; r+="• Nakli naam hai<br>"}
+if(l.length>60){s+=15; r+="• Link bohot lamba hai<br>"}
+let res=document.getElementById("result");
+if(s>=50){res.innerHTML="Fraud Score: "+s+"/100<br>KHATRA HAI! CLICK MAT KARO"; res.style.color="red";}
+else{res.innerHTML="Fraud Score: "+s+"/100<br>SAFE HAI"; res.style.color="green";}
+document.getElementById("reasons").innerHTML=r;
+}
+</script>
+</body>
+</html>
